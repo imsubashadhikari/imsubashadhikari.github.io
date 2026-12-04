@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Tiro_Devanagari_Hindi } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Cursor from "@/components/Cursor";
 import Intro from "@/components/Intro";
@@ -10,22 +10,37 @@ import StringMotif from "@/components/StringMotif";
 import ToneController from "@/components/ToneController";
 import { site } from "@/content/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  style: ["normal", "italic"],
+// Fonts are bundled with the site (src/fonts, SIL Open Font License): no request to
+// Google at build time or in the visitor's browser. next/font still preloads them and
+// generates size-matched fallbacks, so nothing shifts while they load.
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/cormorant-garamond-latin-300-italic.woff2", weight: "300", style: "italic" },
+    { path: "../fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
-const tiro = Tiro_Devanagari_Hindi({
-  subsets: ["devanagari", "latin"],
-  weight: "400",
-  style: "normal",
+const tiro = localFont({
+  src: [{ path: "../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2", weight: "400", style: "normal" }],
   variable: "--font-tiro",
   display: "swap",
+  fallback: ["Kohinoor Devanagari", "Noto Serif Devanagari", "serif"],
 });
 // small labels only: no need to block the first paint on it
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
+const inter = localFont({
+  src: [
+    { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+  preload: false,
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
