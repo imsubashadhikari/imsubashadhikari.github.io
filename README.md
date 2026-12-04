@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Subash Adhikari: sound, silence and everything in between
 
-## Getting Started
-
-First, run the development server:
+Next.js 15 · TypeScript · Tailwind v4 · GSAP ScrollTrigger · Framer Motion (LazyMotion) · Lenis.
+Exported as a static site: plain HTML/CSS/JS in `out/`, deployable to cPanel `public_html` or any static host.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 (photos are processed first)
+npm run build    # static site in ./out (~9 MB; unused photos are pruned)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Deploy (cPanel)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `npm run build`
+2. Upload everything **inside** `out/` to `public_html/` (File Manager → Upload, or zip `out/` and extract there).
+3. Set `NEXT_PUBLIC_SITE_URL` before building if the domain is not `subashadhikari111.com.np`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run dev` uses its own `.next-dev/` folder, so building while the dev server runs is safe.
 
-## Learn More
+## Photos: only from `/Resources`
 
-To learn more about Next.js, take a look at the following resources:
+Drop photos (JPG, PNG, HEIC, or RAW `.dng`) into `Resources/`. On `dev`/`build`,
+`scripts/process-images.mjs` makes AVIF + WebP sizes and blur placeholders in `public/media/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Slots are assigned in `src/content/media.ts`, either by name (`explicit`) or automatically when a
+filename contains a keyword:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Slot | Auto keywords | Where it appears |
+|---|---|---|
+| `tanpura` | tanpura | Sound sequence, journey "सुर" |
+| `pakhawaj` | pakhawaj | Journey "पखावज", Manasukh plates |
+| `guru` | guru, bishnu | Journey lineage |
+| `classroom` / `baithak` | class, lesson / baithak, concert | Manasukh doorway & plates |
+| `abin` | abin | Manasukh plates |
 
-## Deploy on Vercel
+Slots without a photo show nothing (no stand-in drawings). Photos on a plain white background are cut out automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Dhvani Samvad episodes (automatic)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The podcast section always shows the **latest two episodes** of the YouTube playlist
+`PLvODmabx8qbfRAs6DWOHPFNkbO7kKlAcs`. No API key needed.
+
+- **At build time:** `scripts/fetch-episodes.mjs` saves the playlist to `src/content/samvad.generated.json`
+  (also `npm run episodes`). If YouTube is unreachable the last saved list is kept.
+- **Live:** `out/api/dhvani-samvad.php` runs on the host (any cPanel with PHP), reads the playlist
+  feed with a 30-minute cache, and the page swaps in newer episodes on each visit. No rebuild needed.
+
+## Words
+
+All copy lives in `src/content/`. Podcast episodes: `episodes.ts`.
+Entries marked `placeholder: true` show only in development and are hidden in production builds.

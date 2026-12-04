@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/.next-dev/
+
+# original photos stay on this computer (large RAW/HEIC files); only optimised,
+# used photos in public/media are committed (see public/media/.gitignore)
+/Resources/
+
+# local tooling
+/.claude/
+/.next-dev/

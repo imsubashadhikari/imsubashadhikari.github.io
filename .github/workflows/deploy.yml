@@ -1,0 +1,77 @@
+# Builds the static site and publishes it to GitHub Pages.
+#  - on every push to main
+#  - every 6 hours: re-reads the Dhvani Samvad playlist and republishes only
+#    when there is a new episode, so the latest two are always on the site
+#  - manually from the Actions tab ("Run workflow")
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.episodes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the Dhvani Samvad playlist for new episodes
+        id: episodes
+        run: |
+          cp src/content/samvad.generated.json /tmp/before.json
+          node scripts/fetch-episodes.mjs
+          node -e '
+            const a = require("/tmp/before.json").items.map(i => i.id).join();
+            const b = require("./src/content/samvad.generated.json").items.map(i => i.id).join();
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "changed=" + (a !== b) + "\n");
+          '
+
+      - name: Install
+        if: github.event_name != 'schedule' || steps.episodes.outputs.changed == 'true'
+        run: npm ci
+
+      - name: Build
+        if: github.event_name != 'schedule' || steps.episodes.outputs.changed == 'true'
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          # GitHub Pages can't run PHP: episodes stay fresh through this scheduled rebuild instead
+          NEXT_PUBLIC_EPISODES_ENDPOINT: ""
+        run: |
+          npm run build
+          rm -rf out/api
+
+      - name: Upload site
+        if: github.event_name != 'schedule' || steps.episodes.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

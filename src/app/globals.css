@@ -1,26 +1,249 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Tones: the page background travels between these as you scroll.     */
+/* ToneController tweens the variables on <html>.                      */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4ede3;
+  --fg: #3b2220;
+  --muted: rgba(59, 34, 32, 0.62);
+  --accent: #8c3b33;
+  --line: rgba(140, 59, 51, 0.2);
+
+  --maroon: #4b2624;
+  --maroon-deep: #3a1d1c;
+  --gold: #c39a6b;
+  --gold-soft: #e2c49c;
+  --parchment: #f1e7d6;
+  --ink: #3b2220;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-deva: var(--font-tiro), "Tiro Devanagari Hindi", var(--font-cormorant), serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--parchment);
+}
+
+/* While the opening sequence is on screen. */
+html.intro-open {
+  overflow: hidden;
+}
+/* Returning visitors in the same session skip the opening (set before paint). */
+html[data-intro-seen] #intro {
+  display: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Typographic helpers */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.deva {
+  font-family: var(--font-deva);
+  letter-spacing: 0;
+}
+.prose-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.55;
+}
+
+/* Masked word reveal: each word sits inside an overflow mask. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mask > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Fine rule with a centred ornament */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+/* Custom cursor: hide the system cursor only on fine pointers once the custom one is active. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text;
+  }
+}
+
+/* Horizontal journey on touch screens: native swipe with snap. */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
+}
+
+/* Range input styled as a string */
+.string-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 24px;
+}
+.string-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--line) var(--p, 0%));
+}
+.string-range::-moz-range-track {
+  height: 1px;
+  background: var(--line);
+}
+.string-range::-moz-range-progress {
+  height: 1px;
+  background: var(--accent);
+}
+.string-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: -5px;
+}
+.string-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sound bars in the nav */
+@keyframes eq {
+  from { height: 3px; }
+  to { height: 15px; }
+}
+
+/* Rings of resonance around each swara */
+.resonance i {
+  position: absolute;
+  left: -2.2rem;
+  top: -2.2rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4);
+}
+.resonance.ringing i {
+  animation: ring 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.resonance.ringing i:nth-child(2) { animation-delay: 1.4s; }
+.resonance.ringing i:nth-child(3) { animation-delay: 2.8s; }
+@keyframes ring {
+  0% { opacity: 0.55; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* Audio visualiser bars */
+@keyframes breathe {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* A held note, breathing slowly */
+.held {
+  animation: held 6s ease-in-out infinite;
+}
+@keyframes held {
+  0%, 100% { transform: scaleX(0.55); opacity: 0.6; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+/* Text that mixes English and Devanagari (e.g. episode titles): each script in its own typeface */
+.deva-mix {
+  font-family: var(--font-cormorant), var(--font-tiro), "Tiro Devanagari Hindi", Georgia, serif;
 }
