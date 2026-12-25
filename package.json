@@ -11,7 +11,8 @@
     "start": "npx serve out",
     "lint": "eslint",
     "postbuild": "node scripts/prune-media.mjs",
-    "episodes": "node scripts/fetch-episodes.mjs"
+    "episodes": "node scripts/fetch-episodes.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
