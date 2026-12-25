@@ -24,7 +24,7 @@ export const travels = {
   items: [
     {
       slot: "travelDome",
-      caption: "Standing still for a while.",
+      caption: "",
       ratio: "4/5",
       ratioMd: "4/5",
       faceTarget: 0.06,
@@ -33,7 +33,7 @@ export const travels = {
     },
     {
       slot: "travelTower",
-      caption: "Small, beside something very old.",
+      caption: "",
       ratio: "4/5",
       ratioMd: "3/4",
       faceTarget: 0.05,
@@ -42,7 +42,7 @@ export const travels = {
     },
     {
       slot: "travelArch",
-      caption: "Lightness, unplanned.",
+      caption: "",
       ratio: "4/5",
       ratioMd: "3/4",
       faceTarget: 0.04,
@@ -51,7 +51,7 @@ export const travels = {
     },
     {
       slot: "travelGarden",
-      caption: "A quieter path through the garden.",
+      caption: "",
       ratio: "4/5",
       ratioMd: "4/3",
       faceTarget: 0.08,

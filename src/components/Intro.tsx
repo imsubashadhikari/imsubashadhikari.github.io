@@ -114,7 +114,7 @@ export default function Intro() {
           <Particles density={1.2} />
 
           {/* the string across the screen */}
-          <VibratingString className="absolute left-0 right-0 top-[58%] h-16 md:top-1/2" idle={0.9} />
+          <VibratingString className="absolute left-0 right-0 top-[58%] h-16 md:top-1/2" idle={3.5} />
 
           {/* Subash's portrait, in an arched frame, rising softly out of a warm glow */}
           {portrait && (
@@ -159,15 +159,6 @@ export default function Intro() {
                 ADHIKARI
               </m.p>
               <m.p
-                className="mt-6 max-w-md font-serif text-xl italic text-[#f2e9dc]/75 md:text-2xl"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.4 } }}
-                transition={{ duration: 1.4, delay: 0.7 }}
-              >
-                “{site.introLine}”
-              </m.p>
-              <m.p
                 lang="sa"
                 className="deva mt-5 text-xl text-[#d2ab7c] md:text-2xl"
                 initial={{ opacity: 0 }}
@@ -180,13 +171,13 @@ export default function Intro() {
               </m.p>
             </div>
 
-            <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="grid items-end gap-6 md:grid-cols-[1fr_auto_1fr]">
               {/* loader: seven swaras light in turn, like notation being written */}
-              <div aria-hidden className="flex items-end gap-4 md:gap-6">
+              <div aria-hidden className="order-2 flex items-end justify-center gap-4 md:order-1 md:justify-start md:gap-6">
                 {swaras.map((s, i) => (
                   <div key={s.latin} className="flex flex-col items-center gap-2">
                     <span
-                      className="deva text-lg transition-all duration-500 md:text-2xl"
+                      className="deva text-base transition-all duration-500 md:text-2xl"
                       style={{ opacity: i < lit ? 1 : 0.18, color: i < lit ? "#e2c49c" : "#f2e9dc", transform: `translateY(${i < lit ? 0 : 4}px)` }}
                     >
                       {s.deva}
@@ -197,31 +188,41 @@ export default function Intro() {
               </div>
               <span className="sr-only" role="status">{ready ? "Ready" : "Loading"}</span>
 
+              {/* the doorway: a clear, centred way in, with rings of resonance */}
               <m.div
-                className="flex flex-wrap items-center gap-x-8 gap-y-3"
-                initial={{ opacity: 0, y: 10 }}
+                className="order-1 flex flex-col items-center md:order-2"
+                initial={{ opacity: 0, y: 14 }}
                 animate={ready ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               >
                 <button
                   ref={enterRef}
                   type="button"
                   onClick={() => finish(false)}
                   data-cursor="Enter"
-                  className="group flex items-center gap-4 font-sans text-xs uppercase tracking-[0.4em] text-[#f2e9dc]"
+                  aria-label="Enter the website"
+                  className="group relative flex h-28 w-28 items-center justify-center rounded-full border border-[#d2ab7c] bg-[#d2ab7c]/15 text-[#f2e9dc] shadow-[0_0_60px_-10px_rgba(210,171,124,0.45)] backdrop-blur-sm transition-colors duration-500 hover:bg-[#d2ab7c] hover:text-[#2e1716] md:h-40 md:w-40"
                 >
-                  <span className="h-px w-10 bg-[#c39a6b] transition-all duration-700 group-hover:w-20" />
-                  Enter
+                  <span aria-hidden className="enter-ring" />
+                  <span aria-hidden className="enter-ring [animation-delay:1.2s]" />
+                  <span className="flex flex-col items-center gap-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.4em] md:text-sm">Enter</span>
+                    <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden className="transition-transform duration-500 group-hover:translate-y-1">
+                      <path d="M7 1v15M1 10l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
                 </button>
+                <p className="mt-4 text-[0.62rem] uppercase tracking-[0.35em] text-[#f2e9dc]/60">The site is inside</p>
                 <button
                   type="button"
                   onClick={() => finish(true)}
                   data-cursor="Listen"
-                  className="font-serif text-lg italic text-[#f2e9dc]/60 transition-colors hover:text-[#e2c49c]"
+                  className="mt-2 font-serif text-base italic text-[#e2c49c]/80 transition-colors hover:text-[#e2c49c] md:text-lg"
                 >
-                  or enter with the tanpura ♪
+                  ♪ or enter with the tanpura
                 </button>
               </m.div>
+              <span className="order-3 hidden md:block" />
             </div>
           </div>
         </m.div>

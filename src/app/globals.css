@@ -247,3 +247,17 @@ html[data-intro-seen] #intro {
 .deva-mix {
   font-family: var(--font-cormorant), var(--font-tiro), "Tiro Devanagari Hindi", Georgia, serif;
 }
+
+/* Entrance doorway: rings of resonance spreading from the Enter button */
+.enter-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  border: 1px solid rgba(210, 171, 124, 0.7);
+  animation: enter-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+@keyframes enter-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}

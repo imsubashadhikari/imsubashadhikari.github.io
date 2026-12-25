@@ -51,7 +51,7 @@ export default function Hero() {
             text={"Tune\nyourself.\nLife\nresonates."}
           />
           <p data-hero-fade className="prose-serif mt-10 max-w-md italic text-[var(--muted)]">
-            Learning Dhrupad in Nepal. Tuning a life to a quieter frequency.
+            Learning Dhrupad in Nepal.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <VibratingString className="absolute inset-x-0 bottom-16 h-14" idle={0.5} />
+      <VibratingString className="absolute inset-x-0 bottom-16 h-14" idle={3} />
       <a href="#sur" data-hero-fade className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[0.6rem] uppercase tracking-[0.4em] text-[var(--muted)] hover:text-[var(--accent)]">
         Listen further ↓
       </a>

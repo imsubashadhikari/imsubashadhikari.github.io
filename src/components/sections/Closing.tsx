@@ -31,7 +31,7 @@ export default function Closing() {
           </ul>
         </Reveal>
 
-        <VibratingString className="mt-32 h-16" idle={0.5} />
+        <VibratingString className="mt-20 h-16 md:mt-32" idle={3} />
 
         <div className="mt-10 text-center">
           <p lang="sa" className="deva mb-6 text-2xl text-[var(--accent)] md:text-3xl" title={`${mantras.aham.roman}: ${mantras.aham.gloss}`}>{mantras.aham.deva}</p>

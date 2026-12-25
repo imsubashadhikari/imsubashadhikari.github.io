@@ -14,6 +14,8 @@ type Props = {
   scrollExcite?: boolean;
   vertical?: boolean;
   label?: string;
+  /** Pluck itself gently every few seconds, so the string is always alive. */
+  autoPluck?: boolean;
 };
 
 /**
@@ -22,12 +24,13 @@ type Props = {
  */
 export default function VibratingString({
   className = "",
-  idle = 0.6,
+  idle = 2.5,
   interactive = true,
   listen = true,
   scrollExcite = false,
   vertical = false,
   label,
+  autoPluck = true,
 }: Props) {
   const pathRef = useRef<SVGPathElement>(null);
   const glowRef = useRef<SVGPathElement>(null);
@@ -78,6 +81,19 @@ export default function VibratingString({
       pluckAt.current = Math.min(0.9, Math.max(0.1, at));
     };
 
+    // a soft, irregular pluck every few seconds while on screen, like a tanpura being played
+    let auto = 0;
+    const schedule = () => {
+      auto = window.setTimeout(() => {
+        if (visible && !document.hidden) pluck(0.14 + Math.random() * 0.12, 0.3 + Math.random() * 0.4);
+        schedule();
+      }, 2600 + Math.random() * 2200);
+    };
+    if (autoPluck && !reduce) {
+      window.setTimeout(() => visible && pluck(0.3, 0.5), 600);
+      schedule();
+    }
+
     const onMove = (ev: PointerEvent) => {
       if (ev.pointerType !== "mouse") return;
       const r = wrap.getBoundingClientRect();
@@ -105,6 +121,7 @@ export default function VibratingString({
     io.observe(wrap);
 
     return () => {
+      window.clearTimeout(auto);
       cancelAnimationFrame(raf);
       io.disconnect();
       wrap.removeEventListener("pointermove", onMove);
@@ -112,7 +129,7 @@ export default function VibratingString({
       window.removeEventListener("string:pluck", onEvent);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [idle, interactive, listen, scrollExcite, vertical]);
+  }, [idle, interactive, listen, scrollExcite, vertical, autoPluck]);
 
   return (
     <div ref={wrapRef} className={className} aria-hidden={!label} role={label ? "img" : undefined} aria-label={label}>

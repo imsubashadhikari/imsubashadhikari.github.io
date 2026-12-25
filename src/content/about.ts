@@ -21,10 +21,9 @@ export const philosophy = {
 export const about = {
   eyebrow: "I · परिचय",
   title: "About Subash Adhikari",
-  lede: "A student of Dhrupad from Nepal, tuning a life one practice at a time.",
+  lede: "Still learning, all of it.",
   paragraphs: [
-    "I'm Subash Adhikari. I learn Dhrupad under Pt. Bishnu Acharya, sit in meditation, train with yoga and boxing, and walk in the hills when I can. Still learning, all of it.",
-    "With Abin Acharya I co-founded Manasukh Dhvani, for learning Indian classical music in Nepal and online. Through Dhvani Samvad we talk with people tuned to music.",
+    "I learn Dhrupad under Pt. Bishnu Acharya, meditate, and train with yoga and boxing. With Abin Acharya I co-founded Manasukh Dhvani.",
   ],
 };
 

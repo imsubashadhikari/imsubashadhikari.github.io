@@ -23,7 +23,7 @@ export default function Beyond() {
           <div className="flex items-center">
             <span className="h-px flex-[2] bg-[var(--line)]" />
             <div className="flex-[5]">
-              <VibratingString className="h-14" idle={1.2} label="The band of vibration humans can hear, 20 to 20,000 hertz" />
+              <VibratingString className="h-14" idle={3} label="The band of vibration humans can hear, 20 to 20,000 hertz" />
             </div>
             <span className="h-px flex-[2] bg-[var(--line)]" />
           </div>

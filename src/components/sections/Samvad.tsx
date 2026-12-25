@@ -58,7 +58,6 @@ export default function Samvad() {
           </div>
           <Reveal className="md:col-span-5 md:self-end">
             <p className="eyebrow !text-[var(--muted)]">{samvad.subtitle}</p>
-            <p className="prose-serif mt-4 text-[var(--muted)]">{samvad.lede}</p>
           </Reveal>
         </div>
 
@@ -105,15 +104,6 @@ export default function Samvad() {
                     <span className="deva-mix">{ep.title}</span>
                   </h4>
                   {ep.subtitle && <p className="deva-mix mt-2 text-lg italic text-[var(--accent)]">{ep.subtitle}</p>}
-                  {ep.summary && <p className="deva-mix mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{ep.summary}</p>}
-                  <a
-                    href={ep.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 inline-flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.3em] text-[var(--fg)]/80 hover:text-[var(--accent)]"
-                  >
-                    Watch on YouTube ↗
-                  </a>
                 </article>
               </li>
             ))}

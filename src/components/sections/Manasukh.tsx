@@ -58,7 +58,7 @@ export default function Manasukh() {
           </Reveal>
           <RevealText id="manasukh-title" text={manasukh.name} className="display text-[clamp(3rem,10vw,10rem)]" />
           <p className="deva mt-4 text-2xl text-[var(--accent)] md:text-3xl">{manasukh.deva}</p>
-          <Reveal as="p" className="prose-serif mx-auto mt-10 max-w-2xl italic text-[var(--muted)]">{manasukh.opening}</Reveal>
+          {manasukh.opening && <Reveal as="p" className="prose-serif mx-auto mt-10 max-w-2xl italic text-[var(--muted)]">{manasukh.opening}</Reveal>}
         </div>
 
         {/* the doorway */}

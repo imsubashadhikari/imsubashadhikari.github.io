@@ -17,11 +17,8 @@ export const manasukh = {
   deva: "मनसुख ध्वनि",
   place: "Na: Tole, Patan, Lalitpur",
   founders: ["Subash Adhikari", "Abin Acharya"],
-  opening:
-    "A house for a tradition that has always been passed from one person to another, in a room, by ear.",
-  body: [
-    "Two students of the same guru, Pt. Bishnu Acharya. Dhrupad, Khayal, voice, tabla, harmonium and flute, in Nepal and online.",
-  ],
+  opening: "",
+  body: [] as string[],
   pillars: [
     { deva: "संरक्षण", title: "Preserving", text: "Compositions and ways of teaching, kept as they were handed over." },
     { deva: "सिकाइ", title: "Learning", text: "The founders are students first." },

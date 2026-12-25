@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Photo from "../Photo";
+import VibratingString from "../VibratingString";
 import { pluckStrings } from "../VibratingString";
 import { media, altFor } from "@/content/media";
 import { swaras } from "@/content/site";
@@ -58,7 +59,7 @@ export default function Sound() {
           .to("[data-string]", { scaleX: 1, duration: 1.6, ease: "power2.out" }, 2.2)
           .to("[data-line]", { opacity: 1, y: 0, duration: 0.6, stagger: 0.9 }, 0.6)
           .to("[data-swara]", { opacity: 1, y: 0, duration: 0.5, stagger: 0.55, ease: "power2.out" }, 3.4)
-          .to("[data-resonance]", { opacity: 1, duration: 1 }, 6.6)
+          .to(el.querySelector("[data-resonance]") ?? {}, { opacity: 1, duration: 1 }, 6.6)
           .to({}, { duration: 0.8 });
         return () => {
           el.querySelectorAll(".ringing").forEach((n) => n.classList.remove("ringing"));
@@ -104,7 +105,9 @@ export default function Sound() {
 
         {/* the string and the swaras */}
         <div className="relative z-10 mb-10 mt-12 md:absolute md:inset-x-0 md:bottom-[14vh] md:mb-0 md:mt-0">
-          <div data-string className="absolute left-0 right-0 top-1/2 h-px origin-left bg-gradient-to-r from-[var(--accent)] via-[var(--accent)] to-transparent" />
+          <div data-string className="absolute left-0 right-0 top-1/2 h-12 -translate-y-1/2 origin-left">
+            <VibratingString className="h-full" idle={3} />
+          </div>
           <ol aria-label="The seven swaras" className="relative flex justify-between px-[4%] md:ml-[38%] md:mr-[var(--gutter)]">
             {swaras.map((s) => (
               <li key={s.latin} data-swara className="relative flex flex-col items-center">
@@ -118,9 +121,10 @@ export default function Sound() {
           </ol>
         </div>
 
-        <p data-resonance className="relative z-10 mb-16 max-w-md font-serif text-lg italic text-[var(--muted)] opacity-100 md:absolute md:bottom-[3vh] md:right-[var(--gutter)] md:mb-0 md:opacity-0">
+        {sound.resonance && (          <p data-resonance className="relative z-10 mb-16 max-w-md font-serif text-lg italic text-[var(--muted)] opacity-100 md:absolute md:bottom-[3vh] md:right-[var(--gutter)] md:mb-0 md:opacity-0">
           {sound.resonance}
         </p>
+        )}
       </div>
     </section>
   );
