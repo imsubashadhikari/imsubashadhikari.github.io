@@ -505,6 +505,27 @@
       "by": "face"
     }
   },
+  "opening-photo": {
+    "id": "opening-photo",
+    "v": 2,
+    "source": "opening-photo.jpg",
+    "mtime": 1798160768113.7786,
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ],
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBWEAPQWwvK862JY/vqeOK3bXAD+4vX9Nw97C9Cz7ZFXLKmrlgROfoxYG2u22lu2i/GjqgLgbT59XFZYP2mWQFHMGzVor4EBuypSEWRIm/FQTkTOtJvhkudT2iFk63638dAmnn3wDnD1Wk81X7C7puKQq1k3LzYmV8ckIMeL4GGOwcXx2rlAAAA=",
+    "color": "rgb(40,40,40)",
+    "focus": {
+      "x": 0.512,
+      "y": 0.535,
+      "face": 0.122,
+      "by": "face"
+    }
+  },
   "pt-bishnu-acharya": {
     "id": "pt-bishnu-acharya",
     "v": 2,

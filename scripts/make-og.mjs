@@ -9,7 +9,7 @@ import sharp from "sharp";
 
 const ROOT = process.cwd();
 const manifest = JSON.parse(await fs.readFile(path.join(ROOT, "src/content/media.generated.json"), "utf8"));
-const m = Object.values(manifest).find((x) => /IMG_6436/i.test(x.source)) ?? Object.values(manifest).find((x) => /subash/i.test(x.source));
+const m = Object.values(manifest).find((x) => /opening-photo/i.test(x.source)) ?? Object.values(manifest).find((x) => /subash/i.test(x.source));
 const out = path.join(ROOT, "public", "og.jpg");
 if (!m) {
   console.log("og: no portrait found; keeping existing image");
@@ -21,7 +21,7 @@ try { await fs.access(srcFile); } catch { console.log("og: portrait not availabl
 // portrait panel: 460×630, centred on the face, face in the upper third
 const W = 460, H = 630;
 const meta = await sharp(srcFile).metadata();
-const zoom = Math.min(2.2, Math.max(1, 0.11 / (m.focus?.face || 0.11)));
+const zoom = Math.min(2.2, Math.max(1.25, 0.11 / (m.focus?.face || 0.11)));
 const scale = Math.max(W / meta.width, H / meta.height) * zoom;
 const sw = Math.round(meta.width * scale), sh = Math.round(meta.height * scale);
 const fx = (m.focus?.x ?? 0.5) * sw, fy = (m.focus?.y ?? 0.4) * sh;

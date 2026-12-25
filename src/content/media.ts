@@ -30,7 +30,7 @@ type SlotDef = { file?: string; match: string[]; alt: string };
 
 export const slots = {
   portrait: { match: ["subash", "portrait", "profile"], alt: "Subash Adhikari with a tanpura during riyaz" },
-  welcome: { match: ["welcome"], alt: "Subash Adhikari in a traditional Nepali daura suruwal and dhaka topi" },
+  welcome: { match: ["welcome"], alt: "Subash Adhikari singing with the tanpura, eyes closed" },
   travelDome: { match: ["travel-dome"], alt: "Subash Adhikari standing with arms folded before a white marble dome" },
   travelTower: { match: ["travel-tower"], alt: "Subash Adhikari standing below a tall red sandstone tower" },
   travelArch: { match: ["travel-arch"], alt: "Subash Adhikari leaping in a stone archway" },
@@ -65,7 +65,7 @@ const explicit: Partial<Record<Slot, string>> = {
   landscape: "IMG_9869.JPG",
   interlude: "DSC01817.jpg",
   gathering: "IMG_6200.HEIC",
-  welcome: "IMG_6436.HEIC",
+  welcome: "opening-photo.jpg",
   travelDome: "DSC01939.jpg",
   travelTower: "DSC01870.jpg",
   travelArch: "DSC01856.jpg",

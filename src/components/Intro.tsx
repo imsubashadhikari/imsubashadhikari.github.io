@@ -15,7 +15,8 @@ const KEY = "sa-intro-seen";
 const EASE = [0.76, 0, 0.24, 1] as const;
 const portrait = media.welcome ?? media.portrait;
 // frame the portrait from the waist up, face in the upper part of the arch
-const portraitZoom = portrait?.focus?.face ? Math.min(2.2, Math.max(1, 0.11 / portrait.focus.face)) : 1;
+// always a gentle zoom towards the face; more for photos where the face is small
+const portraitZoom = portrait?.focus?.face ? Math.min(2.2, Math.max(1.25, 0.11 / portrait.focus.face)) : 1.25;
 
 /** Entering always begins at the very top of the site, never mid-page. */
 function toTop() {
