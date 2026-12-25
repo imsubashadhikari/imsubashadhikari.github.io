@@ -7,7 +7,7 @@ import { ScrollTrigger } from "@/lib/gsap";
 /** Plain answers to the questions people actually search for. Native <details>; re-measures scroll effects when one opens. */
 export default function Faq() {
   return (
-    <section id="questions" data-tone="ivory" aria-labelledby="faq-title" className="relative px-[var(--gutter)] py-28 md:py-40">
+    <section id="questions" data-tone="ivory" aria-labelledby="faq-title" className="relative px-[var(--gutter)] py-20 md:py-40">
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="eyebrow deva mb-8">{faq.eyebrow}</p>

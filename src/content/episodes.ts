@@ -6,7 +6,7 @@
  */
 
 export const samvad = {
-  eyebrow: "VII · ध्वनि संवाद",
+  eyebrow: "V · ध्वनि संवाद",
   title: "Dhvani Samvad",
   deva: "ध्वनि संवाद",
   subtitle: "Conversations with people of music",

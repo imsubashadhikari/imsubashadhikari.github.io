@@ -18,7 +18,7 @@ export type Travel = {
 };
 
 export const travels = {
-  eyebrow: "IX · भ्रमण",
+  eyebrow: "VII · भ्रमण",
   title: "Exploring",
   lede: "New places, new frequencies.",
   items: [

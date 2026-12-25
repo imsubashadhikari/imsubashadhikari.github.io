@@ -8,17 +8,15 @@ export type Moment = {
 };
 
 export const practice = {
-  eyebrow: "VIII · साधना",
+  eyebrow: "VI · साधना",
   title: "The Quiet Practice",
   lede: "Small daily tunings.",
   moments: [
-    { time: "Dawn", line: "Before the house wakes, the light arrives first." },
     { time: "Dawn", line: "Sitting in meditation, without trying to arrive anywhere." },
     { time: "Morning", line: "Yoga, slowly, to wake the body before the voice." },
     { time: "Morning", line: "Riyaz. The tanpura, tuned and waiting.", slot: "tanpuraRest" },
     { time: "Midday", line: "A simple vegetarian meal, eaten slowly, without a screen." },
     { time: "Evening", line: "Boxing: breath, timing, and staying present when it gets hard." },
-    { time: "Night", line: "A notebook for what does not fit anywhere else." },
     { time: "Away", line: "Trekking when I can. Hills that were here long before any of this.", slot: "landscape" },
   ] satisfies Moment[],
   closing: ["Tune daily.", "Less noise. More life."],

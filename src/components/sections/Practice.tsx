@@ -44,7 +44,7 @@ export default function Practice() {
   }, []);
 
   return (
-    <section ref={ref} id="practice" data-tone="sand" aria-labelledby="practice-title" className="relative px-[var(--gutter)] py-32 md:py-48">
+    <section ref={ref} id="practice" data-tone="sand" aria-labelledby="practice-title" className="relative px-[var(--gutter)] py-20 md:py-48">
       {/* first light */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(ellipse_at_70%_0%,rgba(226,196,156,0.35),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl">
@@ -82,7 +82,7 @@ export default function Practice() {
           </ol>
         </div>
 
-        <Reveal className="mx-auto mt-40 max-w-3xl text-center" stagger={0.25}>
+        <Reveal className="mx-auto mt-24 max-w-3xl text-center md:mt-40" stagger={0.25}>
           {practice.closing.map((l) => (
             <p key={l} className="display text-[clamp(1.8rem,3.6vw,3.4rem)] first:text-[var(--fg)] [&:not(:first-child)]:mt-4 [&:not(:first-child)]:italic [&:not(:first-child)]:text-[var(--muted)]">
               {l}

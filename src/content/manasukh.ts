@@ -12,7 +12,7 @@ export type Plate = {
 };
 
 export const manasukh = {
-  eyebrow: "VI · मनसुख ध्वनि",
+  eyebrow: "IV · मनसुख ध्वनि",
   name: "Manasukh Dhvani",
   deva: "मनसुख ध्वनि",
   place: "Na: Tole, Patan, Lalitpur",
@@ -20,7 +20,7 @@ export const manasukh = {
   opening:
     "A house for a tradition that has always been passed from one person to another, in a room, by ear.",
   body: [
-    "Founded by Subash Adhikari and Abin Acharya, students of the same guru, Pt. Bishnu Acharya. Dhrupad, Khayal, voice, tabla, harmonium and flute, in person in Nepal or online.",
+    "Two students of the same guru, Pt. Bishnu Acharya. Dhrupad, Khayal, voice, tabla, harmonium and flute, in Nepal and online.",
   ],
   pillars: [
     { deva: "संरक्षण", title: "Preserving", text: "Compositions and ways of teaching, kept as they were handed over." },

@@ -1,10 +1,8 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import Raga from "@/components/sections/Raga";
 import Faq from "@/components/sections/Faq";
 import Travels from "@/components/sections/Travels";
 import Sound from "@/components/sections/Sound";
-import Journey from "@/components/sections/Journey";
 import Beyond from "@/components/sections/Beyond";
 import Manasukh from "@/components/sections/Manasukh";
 import Samvad from "@/components/sections/Samvad";
@@ -92,8 +90,6 @@ export default function Home() {
         <Hero />
         <About />
         <Sound />
-        <Journey />
-        <Raga />
         <Beyond />
         <Manasukh />
         <Samvad />

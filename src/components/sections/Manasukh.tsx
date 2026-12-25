@@ -38,7 +38,7 @@ export default function Manasukh() {
   }, []);
 
   return (
-    <section ref={ref} id="manasukh" data-tone="maroon" aria-labelledby="manasukh-title" className="relative px-[var(--gutter)] py-32 md:py-48">
+    <section ref={ref} id="manasukh" data-tone="maroon" aria-labelledby="manasukh-title" className="relative px-[var(--gutter)] py-20 md:py-48">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="eyebrow mb-8">{manasukh.eyebrow}</p>
@@ -62,7 +62,7 @@ export default function Manasukh() {
         </div>
 
         {/* the doorway */}
-        <div data-arch-wrap className="relative mx-auto mt-20 aspect-[4/5] w-full max-w-5xl md:aspect-[16/9]">
+        <div data-arch-wrap className="relative mx-auto mt-12 md:mt-20 aspect-[4/5] w-full max-w-5xl md:aspect-[16/9]">
           <div data-arch className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0 round 0)" }}>
             <div data-arch-inner className="h-full w-full">
               {hero ? (
@@ -84,7 +84,7 @@ export default function Manasukh() {
           </div>
         </div>
 
-        <div className="mt-24 grid gap-12 md:mt-32 md:grid-cols-12">
+        <div className="mt-14 grid gap-10 md:mt-32 md:gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-5" stagger={0.15}>
             <p className="eyebrow">Founded by</p>
             <p className="display mt-4 text-4xl md:text-5xl">
@@ -99,18 +99,10 @@ export default function Manasukh() {
           </Reveal>
         </div>
 
-        <Reveal as="ul" className="mt-24 grid border-t border-[var(--line)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
-          {manasukh.pillars.map((p) => (
-            <li key={p.title} className="border-b border-[var(--line)] py-10 sm:pr-8 lg:border-b-0 lg:border-r lg:pl-8 lg:first:pl-0 lg:last:border-r-0">
-              <p className="deva text-3xl text-[var(--accent)]">{p.deva}</p>
-              <p className="mt-3 font-serif text-2xl">{p.title}</p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{p.text}</p>
-            </li>
-          ))}
-        </Reveal>
+
 
         {plates.length > 0 && (
-        <div className={`mt-24 grid gap-4 md:mt-32 md:gap-8 ${plates.length === 1 ? "mx-auto max-w-5xl" : "grid-cols-2 md:grid-cols-4"}`}>
+        <div className={`mt-14 grid gap-4 md:mt-32 md:gap-8 ${plates.length === 1 ? "mx-auto max-w-5xl" : "grid-cols-2 md:grid-cols-4"}`}>
           {plates.map((p, i) => (
             <Figure
               key={p.caption}
@@ -125,7 +117,7 @@ export default function Manasukh() {
         </div>
         )}
 
-        <div className="mt-24 flex justify-center">
+        <div className="mt-14 flex justify-center md:mt-24">
           <a
             href={manasukh.cta.href}
             target="_blank"

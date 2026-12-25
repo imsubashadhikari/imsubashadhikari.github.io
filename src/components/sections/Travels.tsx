@@ -17,7 +17,7 @@ export default function Travels() {
   const items = travels.items.filter((t) => media[t.slot]);
   if (!items.length) return null;
   return (
-    <section id="travels" data-tone="deep" aria-labelledby="travels-title" className="relative overflow-hidden px-[var(--gutter)] py-28 md:py-40">
+    <section id="travels" data-tone="deep" aria-labelledby="travels-title" className="relative overflow-hidden px-[var(--gutter)] py-20 md:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-6">

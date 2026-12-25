@@ -8,7 +8,7 @@
 export type Source = { claim: string; label: string; href: string };
 
 export const vibration = {
-  eyebrow: "V · स्पन्दन",
+  eyebrow: "III · स्पन्दन",
   title: "Everything vibrates.",
   band: { low: "20 Hz", high: "20,000 Hz", line: "All we can hear. Everything else vibrates anyway." },
   inputsTitle: "What we take in tunes us.",

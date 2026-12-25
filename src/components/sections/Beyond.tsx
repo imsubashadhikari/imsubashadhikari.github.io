@@ -13,7 +13,7 @@ import { ScrollTrigger } from "@/lib/gsap";
  */
 export default function Beyond() {
   return (
-    <section id="beyond" data-tone="ivory" aria-labelledby="beyond-title" className="relative overflow-hidden px-[var(--gutter)] py-28 md:py-40">
+    <section id="beyond" data-tone="ivory" aria-labelledby="beyond-title" className="relative overflow-hidden px-[var(--gutter)] py-20 md:py-40">
       <div className="mx-auto max-w-7xl">
         <p className="eyebrow mb-8">{vibration.eyebrow}</p>
         <RevealText id="beyond-title" text={vibration.title} className="display text-[clamp(3rem,9vw,9rem)]" />

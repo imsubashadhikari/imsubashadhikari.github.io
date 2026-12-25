@@ -38,8 +38,6 @@ export const manasukhSocial = [
 export const nav = [
   { id: "about", label: "About", deva: "परिचय" },
   { id: "sur", label: "The Sound", deva: "नाद" },
-  { id: "journey", label: "Dhrupad Journey", deva: "यात्रा" },
-  { id: "raga", label: "Raga & Wellbeing", deva: "राग" },
   { id: "beyond", label: "Everything Vibrates", deva: "स्पन्दन" },
   { id: "manasukh", label: "Manasukh Dhvani", deva: "मनसुख ध्वनि" },
   { id: "samvad", label: "Dhvani Samvad", deva: "ध्वनि संवाद" },

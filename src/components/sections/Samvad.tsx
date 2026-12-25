@@ -47,7 +47,7 @@ export default function Samvad() {
   }, []);
 
   return (
-    <section id="samvad" data-tone="deep" aria-labelledby="samvad-title" className="relative overflow-hidden px-[var(--gutter)] py-32 md:py-48">
+    <section id="samvad" data-tone="deep" aria-labelledby="samvad-title" className="relative overflow-hidden px-[var(--gutter)] py-20 md:py-48">
       <div aria-hidden className="deva pointer-events-none absolute -right-[5vw] top-24 select-none text-[28vw] leading-none text-[var(--fg)]/[0.03]">संवाद</div>
       <div className="relative mx-auto max-w-7xl">
         <p className="eyebrow mb-8">{samvad.eyebrow}</p>
@@ -63,10 +63,10 @@ export default function Samvad() {
         </div>
 
         {media.studio && (
-          <Figure slot="studio" ratio="21/9" depth={0.15} caption="In the studio." className="mt-20" sizes="(min-width: 1280px) 80rem, 100vw" />
+          <Figure slot="studio" ratio="21/9" depth={0.15} caption="In the studio." className="mt-12 md:mt-20" sizes="(min-width: 1280px) 80rem, 100vw" />
         )}
 
-        <div className="mt-24 flex items-end justify-between gap-6 border-t border-[var(--line)] pt-8">
+        <div className="mt-14 flex items-end justify-between gap-6 border-t md:mt-24 border-[var(--line)] pt-8">
           <h3 className="eyebrow whitespace-nowrap !text-[var(--muted)]">Latest episodes</h3>
           <a
             href={generated.playlist}
@@ -83,7 +83,7 @@ export default function Samvad() {
         {episodes.length === 0 ? (
           <p className="prose-serif mt-12 max-w-xl italic text-[var(--muted)]">{samvad.emptyState}</p>
         ) : (
-          <ol className="mt-14 grid gap-20 md:grid-cols-2 md:gap-12">
+          <ol className="mt-10 grid gap-14 md:mt-14 md:grid-cols-2 md:gap-12">
             {episodes.map((ep, i) => (
               <li key={ep.id} className={i === 1 ? "md:mt-32" : ""}>
                 <article aria-labelledby={`ep-${ep.id}`}>

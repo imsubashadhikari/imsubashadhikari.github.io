@@ -8,14 +8,14 @@ import { mantras } from "@/content/about";
 export default function Closing() {
   const year = new Date().getFullYear();
   return (
-    <footer id="conversation" data-tone="maroon" aria-labelledby="closing-title" className="relative overflow-hidden px-[var(--gutter)] pb-10 pt-40 md:pt-56">
+    <footer id="conversation" data-tone="maroon" aria-labelledby="closing-title" className="relative overflow-hidden px-[var(--gutter)] pb-10 pt-24 md:pt-56">
       <Particles density={0.5} className="opacity-60" />
       <div className="relative mx-auto max-w-7xl">
         <p className="eyebrow deva mb-8">{closing.eyebrow}</p>
         <RevealText as="h2" id="closing-title" text={closing.title} className="display text-[clamp(2.4rem,6vw,6rem)]" />
         <Reveal as="p" className="display mt-2 text-[clamp(2.4rem,6vw,6rem)] italic text-[var(--accent)]">{closing.titleEnd}</Reveal>
 
-        <Reveal className="mt-20 grid gap-12 md:grid-cols-12" stagger={0.12}>
+        <Reveal className="mt-12 grid gap-10 md:mt-20 md:grid-cols-12" stagger={0.12}>
           <div className="md:col-span-7">
             <a href={`mailto:${site.email}`} data-cursor="Write" className="group inline-block font-serif text-[clamp(1.5rem,3.4vw,3rem)] italic">
               {site.email}

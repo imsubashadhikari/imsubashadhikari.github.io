@@ -1,5 +1,5 @@
 /**
- * About Subash Adhikari, Raga & wellbeing, and common questions.
+ * About Subash Adhikari, and common questions.
  *
  * Facts used here: Dhrupad under Pt. Bishnu Acharya since 2079 BS, earlier
  * Khayal, co-founding Manasukh Dhvani with Abin Acharya (manasukhdhvani.com),
@@ -28,26 +28,6 @@ export const about = {
   ],
 };
 
-export const raga = {
-  eyebrow: "IV · राग",
-  title: "Raga, listening and wellbeing",
-  lede: "A raga is a set of frequencies the mind learns to rest in.",
-  columns: [
-    {
-      title: "Raga-based education",
-      text: "Learning to hear: swaras, phrases, the time of day a raga belongs to.",
-    },
-    {
-      title: "Contemplative listening",
-      text: "A slow alap against the drone asks the attention of meditation. Many find it calming; I do.",
-    },
-    {
-      title: "What the evidence says",
-      text: "Music can ease stress for many people. No raga cures illness, and I don't claim one does.",
-    },
-  ],
-  note: "I'm not a therapist or certified sound healer. This is music education and listening, not treatment.",
-};
 
 export type Faq = { q: string; a: string };
 
@@ -62,10 +42,6 @@ export const faq = {
     {
       q: "Is everything really vibration?",
       a: "Physics says everything is in motion, and matter behaves as a wave. That we attract what we vibrate is my belief, held as a musician, not proven science.",
-    },
-    {
-      q: "What is Dhrupad?",
-      a: "One of the oldest forms of Indian classical music: a slow, wordless alap, then a composition with the pakhawaj.",
     },
     {
       q: "Where can I learn Dhrupad or Indian classical music in Nepal?",
