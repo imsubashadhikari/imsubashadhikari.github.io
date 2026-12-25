@@ -10,7 +10,7 @@ export const site = {
   signature: "Less noise. More life.",
   title: "Subash Adhikari | Dhrupad Vocal Music, Raga & Meditation in Nepal",
   description:
-    "Subash Adhikari is learning Dhrupad vocal music in Nepal under Pt. Bishnu Acharya. Notes on raga and attentive listening, meditation, movement and intentional living.",
+    "Everything vibrates. Subash Adhikari is learning Dhrupad vocal music in Nepal, tuning body, mind and life through raga, meditation and good company.",
   location: "Patan, Lalitpur, Nepal",
   /** Contact address shown in the closing section. */
   email: "imsubashadhikari@gmail.com",
@@ -40,7 +40,7 @@ export const nav = [
   { id: "sur", label: "The Sound", deva: "नाद" },
   { id: "journey", label: "Dhrupad Journey", deva: "यात्रा" },
   { id: "raga", label: "Raga & Wellbeing", deva: "राग" },
-  { id: "beyond", label: "Beyond What We Hear", deva: "मौन" },
+  { id: "beyond", label: "Everything Vibrates", deva: "स्पन्दन" },
   { id: "manasukh", label: "Manasukh Dhvani", deva: "मनसुख ध्वनि" },
   { id: "samvad", label: "Dhvani Samvad", deva: "ध्वनि संवाद" },
   { id: "practice", label: "The Quiet Practice", deva: "साधना" },

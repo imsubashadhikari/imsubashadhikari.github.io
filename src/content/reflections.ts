@@ -1,43 +1,31 @@
-/** "Beyond What We Hear": short reflections, written as notes rather than lessons. */
+/**
+ * "Everything vibrates": Subash's philosophy, felt rather than explained.
+ * A few words on the page; the evidence sits folded underneath ("The science").
+ * What science supports is cited; what is his belief is labelled as belief
+ * (the law of attraction is not proven science, resonance is).
+ */
 
-export type Reflection = {
-  pair: [string, string];
-  body: string;
-  /** A question left open, rather than an answer. */
-  question?: string;
-};
+export type Source = { claim: string; label: string; href: string };
 
-export const beyond = {
-  eyebrow: "V · मौन",
-  title: "Beyond What We Hear",
-  lede: "Notes kept over some years of listening. They are not conclusions, only places where the attention keeps returning.",
-  reflections: [
-    {
-      pair: ["Sound", "Silence"],
-      body: "The tanpura never stops, and after a while you begin to hear what it surrounds. A quiet the drone makes room for. I am still learning to listen for it.",
-      question: "Is silence the absence of sound, or what sound is resting on?",
-    },
-    {
-      pair: ["Attention", "Distraction"],
-      body: "Holding one note for a long time is harder than it sounds. The mind leaves many times. Most mornings, riyaz is mainly noticing that it has left, and gently bringing it back.",
-    },
-    {
-      pair: ["Discipline", "Freedom"],
-      body: "The same phrase, sung again and again, until it stops being a phrase. Somewhere in the repetition a small freedom appears. Not the freedom to do anything, but the freedom to stop forcing.",
-      question: "What becomes possible only after the hundredth time?",
-    },
-    {
-      pair: ["Desire", "Contentment"],
-      body: "There is always another raga to learn, another voice to compare oneself with. Some days the Sa alone is enough. Those tend to be the better days.",
-    },
-    {
-      pair: ["Simplicity", "Fulfilment"],
-      body: "Fewer things in the room, fewer things in the day. It has not made life smaller. If anything, there is more space to notice what is already here.",
-    },
-    {
-      pair: ["Music", "Everyday life"],
-      body: "The way one tunes a string, patiently, by ear, coming back to it again, is not so different from the way one tunes a day.",
-      question: "Where does practice end, and the rest of life begin?",
-    },
-  ] satisfies Reflection[],
+export const vibration = {
+  eyebrow: "V · स्पन्दन",
+  title: "Everything vibrates.",
+  band: { low: "20 Hz", high: "20,000 Hz", line: "All we can hear. Everything else vibrates anyway." },
+  inputsTitle: "What we take in tunes us.",
+  inputs: ["Sound", "Food", "Company", "Habit", "Intention"],
+  belief: "Tune yourself, and what matches resonates back.",
+  scienceLabel: "The science",
+  science: [
+    { claim: "Humans hear about 20 Hz to 20,000 Hz.", label: "Purves et al., Neuroscience, 2nd ed. (2001)", href: "https://www.ncbi.nlm.nih.gov/books/NBK10924/" },
+    { claim: "Atoms are always in motion; heat is that motion.", label: "Feynman Lectures on Physics, Vol. I, ch. 1", href: "https://www.feynmanlectures.caltech.edu/I_01.html" },
+    { claim: "Matter behaves as a wave.", label: "Davisson & Germer, Physical Review 30, 705 (1927)", href: "https://doi.org/10.1103/PhysRev.30.705" },
+    { claim: "A string tuned alike answers another: resonance.", label: "Feynman Lectures on Physics, Vol. I, ch. 23", href: "https://www.feynmanlectures.caltech.edu/I_23.html" },
+    { claim: "Brain activity locks onto a musical beat.", label: "Nozaradan et al., J. Neuroscience 31, 10234 (2011)", href: "https://doi.org/10.1523/JNEUROSCI.0411-11.2011" },
+    { claim: "People who move in sync cooperate more.", label: "Wiltermuth & Heath, Psychological Science 20, 1 (2009)", href: "https://doi.org/10.1111/j.1467-9280.2008.02253.x" },
+    { claim: "Sound: music lowers stress, in body and mind.", label: "de Witte et al., Health Psychology Review 14, 294 (2020)", href: "https://doi.org/10.1080/17437199.2019.1627897" },
+    { claim: "Food: improving diet lifted depression in a clinical trial.", label: "Jacka et al., BMC Medicine 15, 23 (2017)", href: "https://doi.org/10.1186/s12916-017-0791-y" },
+    { claim: "Company: happiness spreads through social networks.", label: "Fowler & Christakis, BMJ 337, a2338 (2008)", href: "https://doi.org/10.1136/bmj.a2338" },
+    { claim: "Habit: daily repetition makes behaviour automatic (median 66 days).", label: "Lally et al., Eur. J. Social Psychology 40, 998 (2010)", href: "https://doi.org/10.1002/ejsp.674" },
+  ] satisfies Source[],
+  honesty: "Intention is belief, not science. So is the “law of attraction”. Resonance is real; I hold the rest as a musician, not a physicist.",
 };

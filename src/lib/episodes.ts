@@ -33,10 +33,10 @@ export function toEpisode(item: FeedItem): Episode {
       .map((p) => p.replace(/\s+/g, " ").trim())
       .find((p) => p.length > 40 && !/^[🎙️\s]*Dhvani\s*Samvad\s*Ep/i.test(p)) ?? "";
   let summary = para;
-  if (summary.length > 300) {
-    const cut = summary.slice(0, 300);
+  if (summary.length > 170) {
+    const cut = summary.slice(0, 170);
     const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("। "), cut.lastIndexOf("? "));
-    summary = (end > 120 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "")) + (end > 120 ? "" : "…");
+    summary = (end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "")) + (end > 80 ? "" : "…");
   }
 
   return {

@@ -48,10 +48,10 @@ export default function Hero() {
             onLoad
             stagger={0.08}
             className="display text-[clamp(3.2rem,10.5vw,11rem)]"
-            text={"Sound,\nsilence\nand everything\nin between."}
+            text={"Tune\nyourself.\nLife\nresonates."}
           />
           <p data-hero-fade className="prose-serif mt-10 max-w-md italic text-[var(--muted)]">
-            Learning Dhrupad, sitting with ragas, training the body and the mind, and looking for a quieter, more intentional way to live.
+            Learning Dhrupad in Nepal. Tuning a life to a quieter frequency.
           </p>
         </div>
 

@@ -10,6 +10,6 @@ export const samvad = {
   title: "Dhvani Samvad",
   deva: "ध्वनि संवाद",
   subtitle: "Conversations with people of music",
-  lede: "Musicians, artists and thoughtful people from Nepal and India, in unhurried conversation about listening, learning from a teacher, and what a practice asks of a life.",
+  lede: "Unhurried conversations with musicians and thoughtful people from Nepal and India.",
   emptyState: "New episodes are published on the Manasukh Dhvani YouTube channel.",
 };

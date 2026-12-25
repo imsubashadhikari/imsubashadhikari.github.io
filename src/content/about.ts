@@ -21,34 +21,32 @@ export const philosophy = {
 export const about = {
   eyebrow: "I · परिचय",
   title: "About Subash Adhikari",
-  lede: "A student of Dhrupad vocal music from Nepal, and someone trying to live a little more attentively.",
+  lede: "A student of Dhrupad from Nepal, tuning a life one practice at a time.",
   paragraphs: [
-    "I'm Subash Adhikari. Most of my days are organised around a few practices: learning Dhrupad, sitting in meditation, training the body through yoga and boxing, and getting out into nature whenever I can. None of them feel finished. I share them here as someone still learning, not as an authority on any of them.",
-    "My musical training began with Khayal. Since 2079 BS I have been learning Dhrupad under Pt. Bishnu Acharya, in the guru–shishya way. Dhrupad is one of the oldest surviving forms of Indian classical music: slow, spacious, and built on long, attentive listening. Daily riyaz with the tanpura is the centre of my practice.",
-    "Alongside the music, I'm interested in what attentive listening does to the rest of life: how raga, meditation and simple routines can make an ordinary day feel less hurried. I lean towards a rational, questioning kind of spirituality, one that values observation and honest reflection over belief.",
-    "With Abin Acharya I co-founded Manasukh Dhvani, a place for learning Indian classical music in Nepal and online. Through Dhvani Samvad we sit down with musicians and thoughtful people to talk about practice, learning and life.",
+    "I'm Subash Adhikari. I learn Dhrupad under Pt. Bishnu Acharya, sit in meditation, train with yoga and boxing, and walk in the hills when I can. Still learning, all of it.",
+    "With Abin Acharya I co-founded Manasukh Dhvani, for learning Indian classical music in Nepal and online. Through Dhvani Samvad we talk with people tuned to music.",
   ],
 };
 
 export const raga = {
   eyebrow: "IV · राग",
   title: "Raga, listening and wellbeing",
-  lede: "In Indian classical music a raga is more than a melody. It is also a way of training attention. This is how I think about the connection between ragas and wellbeing, and where its limits are.",
+  lede: "A raga is a set of frequencies the mind learns to rest in.",
   columns: [
     {
       title: "Raga-based education",
-      text: "Learning a raga means learning to hear: recognising its swaras, its characteristic phrases, the way it moves up and down, the time of day it belongs to. At Manasukh Dhvani that education happens through Dhrupad, Khayal and voice training, always beginning with the drone.",
+      text: "Learning to hear: swaras, phrases, the time of day a raga belongs to.",
     },
     {
       title: "Contemplative listening",
-      text: "Sitting with a raga slowly, through the wordless alap and against a steady tanpura, asks for the same quality of attention as meditation. Many people, me included, find this kind of listening calming and clarifying. That is personal experience, and I describe it as such.",
+      text: "A slow alap against the drone asks the attention of meditation. Many find it calming; I do.",
     },
     {
       title: "What the evidence says",
-      text: "Research on music and wellbeing suggests that listening to and making music can help many people manage stress and mood. Claims that particular ragas cure illnesses or treat medical conditions are not established by reliable evidence, and I don't make them.",
+      text: "Music can ease stress for many people. No raga cures illness, and I don't claim one does.",
     },
   ],
-  note: "People sometimes search for raga healing or sound healing in Nepal. I'm not a licensed therapist, music therapist or certified sound healer. What I share is music education and contemplative listening, not therapy or medical treatment. For health concerns, please see a qualified professional.",
+  note: "I'm not a therapist or certified sound healer. This is music education and listening, not treatment.",
 };
 
 export type Faq = { q: string; a: string };
@@ -59,23 +57,23 @@ export const faq = {
   items: [
     {
       q: "Who is Subash Adhikari?",
-      a: "Subash Adhikari is a student of Dhrupad vocal music from Nepal, learning under Pt. Bishnu Acharya. He co-founded Manasukh Dhvani, a space for Indian classical music education, with Abin Acharya. He also practises meditation, yoga and boxing, and writes about attentive listening and intentional living.",
+      a: "A student of Dhrupad vocal music from Nepal, learning under Pt. Bishnu Acharya, and co-founder of Manasukh Dhvani. He practises meditation, yoga and boxing.",
+    },
+    {
+      q: "Is everything really vibration?",
+      a: "Physics says everything is in motion, and matter behaves as a wave. That we attract what we vibrate is my belief, held as a musician, not proven science.",
     },
     {
       q: "What is Dhrupad?",
-      a: "Dhrupad is one of the oldest surviving forms of Indian classical music. A performance usually opens with a long, wordless alap that unfolds a raga slowly, followed by a composition accompanied by the pakhawaj. It is known for its depth, restraint and emphasis on pure tone.",
+      a: "One of the oldest forms of Indian classical music: a slow, wordless alap, then a composition with the pakhawaj.",
     },
     {
       q: "Where can I learn Dhrupad or Indian classical music in Nepal?",
-      a: "Manasukh Dhvani offers classes in Dhrupad, Khayal, voice, tabla, harmonium and flute, in person in Nepal and online. You can find details on the Manasukh Dhvani website or send a message on WhatsApp.",
+      a: "Manasukh Dhvani teaches Dhrupad, Khayal, voice, tabla, harmonium and flute, in Nepal and online.",
     },
     {
       q: "Do you offer raga healing or sound healing sessions?",
-      a: "Not as therapy. Through Manasukh Dhvani we offer music education and small listening gatherings called Dhvani Baithak. Many people find attentive listening calming, but it is not a medical treatment, and I am not a licensed therapist or certified sound healer.",
-    },
-    {
-      q: "Is raga music good for meditation?",
-      a: "Many people find slow, drone-based music like Dhrupad alap helpful for settling attention, and I use it that way myself. Whether it helps you is personal; the simplest way to find out is to listen quietly, without doing anything else, for ten minutes.",
+      a: "Not as therapy. We offer music education and small listening gatherings called Dhvani Baithak.",
     },
   ] satisfies Faq[],
 };

@@ -20,14 +20,13 @@ export const manasukh = {
   opening:
     "A house for a tradition that has always been passed from one person to another, in a room, by ear.",
   body: [
-    "Manasukh Dhvani was founded by Subash Adhikari and Abin Acharya: two people who sit before the same guru, Pt. Bishnu Acharya, and who felt that what they were receiving should not stop with them.",
-    "It is a place to learn Dhrupad and Khayal, voice, tabla, harmonium and flute, in a room in Patan or across a screen from much further away. Lessons begin, as they always have, with the drone and with listening.",
+    "Founded by Subash Adhikari and Abin Acharya, students of the same guru, Pt. Bishnu Acharya. Dhrupad, Khayal, voice, tabla, harmonium and flute, in person in Nepal or online.",
   ],
   pillars: [
-    { deva: "संरक्षण", title: "Preserving", text: "Keeping compositions, ways of singing and ways of teaching as they were handed over." },
-    { deva: "सिकाइ", title: "Learning", text: "The founders are students first. The school is a continuation of their own lessons." },
-    { deva: "बाँड्नु", title: "Sharing", text: "Dhvani Baithak: small gatherings of classical music, close enough to hear breath." },
-    { deva: "निर्माण", title: "Building", text: "Patient things: a community of listeners, a daily practice, tools such as Dhvani Riyaz." },
+    { deva: "संरक्षण", title: "Preserving", text: "Compositions and ways of teaching, kept as they were handed over." },
+    { deva: "सिकाइ", title: "Learning", text: "The founders are students first." },
+    { deva: "बाँड्नु", title: "Sharing", text: "Dhvani Baithak: small evenings of listening." },
+    { deva: "निर्माण", title: "Building", text: "A community of listeners, and tools like Dhvani Riyaz." },
   ],
   plates: [
     { slot: "classroom", caption: "A lesson begins with the drone." },

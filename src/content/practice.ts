@@ -10,7 +10,7 @@ export type Moment = {
 export const practice = {
   eyebrow: "VIII · साधना",
   title: "The Quiet Practice",
-  lede: "Quality of life is mostly built from ordinary days. Nothing here is a method, just the shape most of mine take.",
+  lede: "Small daily tunings.",
   moments: [
     { time: "Dawn", line: "Before the house wakes, the light arrives first." },
     { time: "Dawn", line: "Sitting in meditation, without trying to arrive anywhere." },
@@ -21,11 +21,11 @@ export const practice = {
     { time: "Night", line: "A notebook for what does not fit anywhere else." },
     { time: "Away", line: "Trekking when I can. Hills that were here long before any of this.", slot: "landscape" },
   ] satisfies Moment[],
-  closing: ["Consistency is quieter than inspiration.", "Less noise. More life."],
+  closing: ["Tune daily.", "Less noise. More life."],
 };
 
 export const closing = {
   eyebrow: "पत्र",
-  title: "If something here stayed with you,",
-  titleEnd: "write. Conversations are always welcome.",
+  title: "If something here resonated with you,",
+  titleEnd: "write.",
 };

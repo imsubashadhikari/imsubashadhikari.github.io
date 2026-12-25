@@ -1,69 +1,78 @@
 "use client";
 
-import { Fragment, useRef } from "react";
 import Figure from "../Figure";
 import { Reveal, RevealText } from "../Reveal";
+import VibratingString from "../VibratingString";
 import { media } from "@/content/media";
-import { beyond } from "@/content/reflections";
-import { gsap, useIsoLayoutEffect } from "@/lib/gsap";
+import { vibration } from "@/content/reflections";
+import { ScrollTrigger } from "@/lib/gsap";
 
 /**
- * Pairs held in tension: as you scroll, the two words of each pair drift apart
- * and back together, with a thin string drawn between them.
+ * Everything vibrates: the philosophy at the heart of the site, felt more than
+ * read. The audible band trembles as a string; the evidence is folded away.
  */
 export default function Beyond() {
-  const ref = useRef<HTMLElement>(null);
-
-  useIsoLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      el.querySelectorAll<HTMLElement>("[data-pair]").forEach((row) => {
-        const st = { trigger: row, start: "top bottom", end: "bottom top", scrub: true };
-        gsap.fromTo(row.querySelector("[data-a]"), { xPercent: -4, }, { xPercent: 8, ease: "none", scrollTrigger: st });
-        gsap.fromTo(row.querySelector("[data-b]"), { xPercent: 12 }, { xPercent: -2, ease: "none", scrollTrigger: st });
-        gsap.fromTo(row.querySelector("[data-tie]"), { scaleX: 0 }, { scaleX: 1, ease: "power2.out", duration: 1.6, scrollTrigger: { trigger: row, start: "top 75%", once: true } });
-      });
-    });
-    return () => mm.revert();
-  }, []);
-
   return (
-    <section ref={ref} id="beyond" data-tone="ivory" aria-labelledby="beyond-title" className="relative overflow-hidden px-[var(--gutter)] py-32 md:py-48">
+    <section id="beyond" data-tone="ivory" aria-labelledby="beyond-title" className="relative overflow-hidden px-[var(--gutter)] py-28 md:py-40">
       <div className="mx-auto max-w-7xl">
-        <p className="eyebrow mb-8">{beyond.eyebrow}</p>
-        <RevealText id="beyond-title" text={beyond.title} className="display text-[clamp(3rem,9vw,9rem)]" />
-        <Reveal as="p" className="prose-serif mt-10 max-w-xl italic text-[var(--muted)]">{beyond.lede}</Reveal>
+        <p className="eyebrow mb-8">{vibration.eyebrow}</p>
+        <RevealText id="beyond-title" text={vibration.title} className="display text-[clamp(3rem,9vw,9rem)]" />
 
-        <ol className="mt-24 md:mt-40">
-          {beyond.reflections.map((r, i) => (
-            <Fragment key={r.pair.join()}>
-            {i === 3 && media.interlude && (
-              <li aria-hidden className="flex justify-center py-12 md:py-24">
-                <Figure slot="interlude" ratio="4/5" depth={0.15} sizes="(min-width: 768px) 32rem, 90vw" className="w-full max-w-md" />
-              </li>
-            )}
-            <li data-pair className="grid gap-10 border-t border-[var(--line)] py-14 md:grid-cols-12 md:py-24">
-              <div className="md:col-span-7" aria-label={`${r.pair[0]} and ${r.pair[1]}`}>
-                <span className="eyebrow !text-[0.6rem]">{String(i + 1).padStart(2, "0")}</span>
-                <p aria-hidden className="display mt-4 text-[clamp(2.6rem,6.5vw,6.5rem)]">
-                  <span data-a className="block will-change-transform">{r.pair[0]}</span>
-                  <span className="my-3 flex items-center gap-4 pl-[12%]">
-                    <span data-tie className="block h-px w-full max-w-[14rem] origin-left bg-[var(--accent)]" />
-                    <span className="font-sans text-[0.6rem] uppercase tracking-[0.3em] text-[var(--muted)]">and</span>
-                  </span>
-                  <span data-b className="block pl-[18%] italic text-[var(--accent)] will-change-transform">{r.pair[1]}</span>
-                </p>
-              </div>
-              <Reveal className="md:col-span-5 md:self-end" stagger={0.15}>
-                <p className="prose-serif">{r.body}</p>
-                {r.question && <p className="mt-6 font-serif text-lg italic text-[var(--muted)]">{r.question}</p>}
-              </Reveal>
-            </li>
-            </Fragment>
-          ))}
-        </ol>
+        {/* the audible band: a living string between two silent ones */}
+        <Reveal className="mt-20 md:mt-28" y={16}>
+          <div className="flex items-center">
+            <span className="h-px flex-[2] bg-[var(--line)]" />
+            <div className="flex-[5]">
+              <VibratingString className="h-14" idle={1.2} label="The band of vibration humans can hear, 20 to 20,000 hertz" />
+            </div>
+            <span className="h-px flex-[2] bg-[var(--line)]" />
+          </div>
+          <div className="mt-3 grid grid-cols-[2fr_5fr_2fr] text-[0.6rem] uppercase tracking-[0.3em] text-[var(--accent)]">
+            <span className="col-start-2 flex justify-between">
+              <span>{vibration.band.low}</span>
+              <span>{vibration.band.high}</span>
+            </span>
+          </div>
+          <p className="mt-8 text-center font-serif text-xl italic text-[var(--muted)] md:text-2xl">{vibration.band.line}</p>
+        </Reveal>
+
+        <div className="mt-24 grid items-center gap-12 md:mt-36 md:grid-cols-12">
+          {media.interlude && (
+            <Figure slot="interlude" ratio="4/5" depth={0.12} sizes="(min-width: 768px) 28rem, 90vw" className="w-full max-w-sm md:col-span-5" />
+          )}
+          <div className="md:col-span-6 md:col-start-7">
+            <Reveal as="p" className="eyebrow !text-[var(--muted)]">{vibration.inputsTitle}</Reveal>
+            <Reveal as="ul" className="mt-5 flex flex-wrap gap-x-5 gap-y-1" stagger={0.08}>
+              {vibration.inputs.map((w, i) => (
+                <li key={w} className="display text-[clamp(1.8rem,3vw,2.8rem)] italic text-[var(--accent)]">
+                  {w}
+                  {i < vibration.inputs.length - 1 && <span aria-hidden className="ml-5 not-italic text-[var(--line)]">·</span>}
+                </li>
+              ))}
+            </Reveal>
+            <Reveal as="p" className="display mt-12 text-[clamp(2.2rem,4vw,3.8rem)] leading-tight">{vibration.belief}</Reveal>
+
+            {/* evidence, for whoever wants it */}
+            <details className="group mt-10" onToggle={() => ScrollTrigger.refresh()}>
+              <summary className="inline-flex cursor-pointer list-none items-center gap-3 text-[0.65rem] uppercase tracking-[0.3em] text-[var(--muted)] hover:text-[var(--accent)] [&::-webkit-details-marker]:hidden">
+                <span className="h-px w-8 bg-[var(--accent)]" />
+                {vibration.scienceLabel}
+                <span aria-hidden className="transition-transform duration-500 group-open:rotate-45">+</span>
+              </summary>
+              <ol className="mt-6 space-y-3 border-l border-[var(--line)] pl-5 text-[0.8rem] leading-relaxed text-[var(--muted)]">
+                {vibration.science.map((s) => (
+                  <li key={s.href}>
+                    {s.claim}{" "}
+                    <a href={s.href} target="_blank" rel="noreferrer" className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--accent)]">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+                <li className="italic">{vibration.honesty}</li>
+              </ol>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
   );

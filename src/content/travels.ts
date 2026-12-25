@@ -20,7 +20,7 @@ export type Travel = {
 export const travels = {
   eyebrow: "IX · भ्रमण",
   title: "Exploring",
-  lede: "Nature and travel give perspective. Standing in front of something far older than any of my worries tends to put them in their place.",
+  lede: "New places, new frequencies.",
   items: [
     {
       slot: "travelDome",

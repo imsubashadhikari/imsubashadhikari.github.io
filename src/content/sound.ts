@@ -4,12 +4,11 @@ export const sound = {
   eyebrow: "II · नाद",
   title: "Everything begins with a single sustained sound.",
   lines: [
-    "Four strings. Pa, Sa, Sa, and the low Sa beneath them.",
-    "Plucked in a slow circle, they never quite stop.",
-    "Each note sung afterwards is only a conversation with this one.",
+    "Four strings: Pa, Sa, Sa, and the low Sa.",
+    "Tuned true, they make each other ring.",
   ],
   resonance:
-    "Listen closely to a tanpura and it is not one sound but many: overtones rising off the bridge, a soft buzz where the string brushes the jawari, the hum the gourd keeps after the finger has moved on.",
+    "Pluck one string, and the others answer. Everything tuned alike does.",
 };
 
 export type JourneyPanel = {
@@ -32,7 +31,7 @@ export const journey = {
       index: "01",
       deva: "सुर",
       title: "The drone",
-      body: "Before any raga, there is tuning. Turning the pegs, sliding the beads, listening until the strings agree with each other. Some mornings this alone takes a long time. It is not a delay before the music; it is the first part of it.",
+      body: "Before any raga, tuning. Listening until the strings agree. It is the first part of the music.",
       art: "tanpura",
     },
     {
@@ -40,7 +39,7 @@ export const journey = {
       index: "02",
       deva: "गुरु",
       title: "Sitting before a teacher",
-      body: "Since 2079 BS, Dhrupad under Pt. Bishnu Acharya, whose own learning came in the guru–shishya way from the late Pt. Bidur Mallik of the Darbhanga tradition. Before that, years with Khayal, learnt from Chandan Kumar Shrestha and among musicians of the Gwalior gharana. A lineage is not something one owns. One sits inside it, and listens.",
+      body: "Dhrupad under Pt. Bishnu Acharya since 2079 BS, in a lineage from the late Pt. Bidur Mallik of Darbhanga. Before that, Khayal.",
       art: "lineage",
     },
     {
@@ -48,7 +47,7 @@ export const journey = {
       index: "03",
       deva: "रियाज़",
       title: "Riyaz",
-      body: "Mostly mornings. Long notes held against the drone, the low kharaj, the same patterns again and again. Nothing about it is dramatic. Its value only shows itself slowly, if at all, and only to those who keep returning.",
+      body: "Mornings. Long notes held against the drone, again and again. Tuning the voice, and the self.",
       art: "riyaz",
     },
     {
@@ -56,7 +55,7 @@ export const journey = {
       index: "04",
       deva: "आलाप",
       title: "The unfolding",
-      body: "Dhrupad opens without words and without rhythm. On syllables (nom, tom, re, na) a raga is revealed one swara at a time, from the lowest register upward, as if a room were being lit one lamp after another.",
+      body: "No words, no rhythm. A raga revealed one swara at a time, from the depths upward.",
       art: "alap",
     },
     {
@@ -64,7 +63,7 @@ export const journey = {
       index: "05",
       deva: "पखावज",
       title: "Twelve beats of wood and skin",
-      body: "When the composition arrives, the pakhawaj arrives with it. Chautal, twelve beats in six divisions. It does not decorate the voice; it gives the voice ground to stand on.",
+      body: "Chautal: twelve beats of wood and skin. It gives the voice ground to stand on.",
       art: "pakhawaj",
     },
     {
@@ -72,7 +71,7 @@ export const journey = {
       index: "06",
       deva: "बैठक",
       title: "Close enough to hear breath",
-      body: "This music was made for small rooms: listeners on the floor, the singer close enough that you hear the breath before the note. Dhvani Baithak gatherings try to keep that closeness alive.",
+      body: "Small rooms, listeners close enough to hear breath. Dhvani Baithak keeps that alive.",
       art: "baithak",
     },
   ] satisfies JourneyPanel[],
