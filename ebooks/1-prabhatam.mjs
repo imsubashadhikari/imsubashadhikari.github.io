@@ -1,7 +1,7 @@
 import { S, V, others } from "./refs.mjs";
 export default {
   slug: "prabhatam-the-quiet-morning", deva: "प्रभातम्", roman: "Prabhatam", en: "The Quiet Morning",
-  line: "Twenty minutes, before the world begins.", ground: "", cover: "seated", pos: "50% 80%",
+  line: "Twenty minutes, before the world begins.", ground: "", cover: "morning",
   toc: [["पूर्वरात्रि", "The evening before"], ["जागरण", "Wake"], ["प्राण", "Breathe"], ["आसन", "Move"], ["नाद", "Sound"], ["मौन", "Sit"], ["सङ्कल्प", "Intend"], ["लेखक", "About the author"]],
   pages: [
     ["cover"],
