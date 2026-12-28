@@ -7,6 +7,7 @@ import Beyond from "@/components/sections/Beyond";
 import Manasukh from "@/components/sections/Manasukh";
 import Samvad from "@/components/sections/Samvad";
 import Practice from "@/components/sections/Practice";
+import Library from "@/components/sections/Library";
 import Closing from "@/components/sections/Closing";
 import { links, manasukhSocial, site } from "@/content/site";
 import { manasukh } from "@/content/manasukh";
@@ -15,6 +16,7 @@ import feed from "@/content/samvad.generated.json";
 import { toEpisode } from "@/lib/episodes";
 import { media } from "@/content/media";
 import { about } from "@/content/about";
+import { books } from "@/content/books";
 
 function jsonLd() {
   const portrait = media.portrait ?? media.portraitTanpura;
@@ -71,6 +73,19 @@ function jsonLd() {
         })),
       }]
     : [];
+  const ebooks = books.map((b) => ({
+    "@type": "Book",
+    name: `${b.roman}: ${b.title}`,
+    alternateName: b.deva,
+    description: b.line,
+    author: { "@id": `${site.url}/#person` },
+    bookFormat: "https://schema.org/EBook",
+    numberOfPages: b.pages,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    url: `${site.url}${b.pdf}`,
+    image: `${site.url}${b.cover(720)}`,
+  }));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -79,6 +94,7 @@ function jsonLd() {
       person,
       org,
       ...podcast,
+      ...ebooks,
     ],
   };
 }
@@ -94,6 +110,7 @@ export default function Home() {
         <Manasukh />
         <Samvad />
         <Practice />
+        <Library />
         <Travels />
         <Faq />
       </main>

@@ -46,6 +46,10 @@ next-env.d.ts
 # used photos in public/media are committed (see public/media/.gitignore)
 /Resources/
 
+# ebook photo sources and working files (the finished PDFs in public/books are committed)
+/ebooks/photos/
+/ebooks/.cache/
+
 # local tooling
 /.claude/
 /.next-dev/

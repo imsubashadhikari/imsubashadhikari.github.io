@@ -42,6 +42,7 @@ export const nav = [
   { id: "manasukh", label: "Manasukh Dhvani", deva: "मनसुख ध्वनि" },
   { id: "samvad", label: "Dhvani Samvad", deva: "ध्वनि संवाद" },
   { id: "practice", label: "The Quiet Practice", deva: "साधना" },
+  { id: "library", label: "Free Books", deva: "ग्रन्थ" },
   { id: "travels", label: "Travels", deva: "भ्रमण" },
   { id: "questions", label: "Questions", deva: "प्रश्न" },
   { id: "conversation", label: "Write", deva: "पत्र" },
